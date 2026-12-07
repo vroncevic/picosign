@@ -15,7 +15,7 @@ other information that should be provided before the tool is installed.
    :target: https://github.com/vroncevic/picosign/actions/workflows/picosign_python_checker.yml
 
 .. |picosign python package| image:: https://github.com/vroncevic/picosign/actions/workflows/picosign_package_checker.yml/badge.svg
-   :target: https://github.com/vroncevic/picosign/actions/workflows/picosign_package.yml
+   :target: https://github.com/vroncevic/picosign/actions/workflows/picosign_package_checker.yml
 
 .. |picosign interface checker| image:: https://github.com/vroncevic/picosign/actions/workflows/picosign_interface_checker.yml/badge.svg
    :target: https://github.com/vroncevic/picosign/actions/workflows/picosign_interface_checker.yml
@@ -62,10 +62,8 @@ To install **picosign** type the following
     cd picosign-x.y.z/
     # python3
     wget https://bootstrap.pypa.io/get-pip.py
-    python3 get-pip.py 
-    python3 -m pip install --upgrade setuptools
-    python3 -m pip install --upgrade pip
-    python3 -m pip install --upgrade build
+    python3 get-pip.py
+    python3 -m pip install --upgrade pip setuptools packaging build
     pip3 install -r requirements.txt
     python3 -m build --no-isolation --wheel
     pip3 install ./dist/picosign-*-py3-none-any.whl
@@ -207,7 +205,7 @@ More documentation and info at:
 📄 Copyright and licence
 -------------------------
 
-Copyright (C) 2026 by `vroncevic.github.io/picosign <https://vroncevic.github.io/picosign>`_
+Copyright (C) 2026 - 2027 by `vroncevic.github.io/picosign <https://vroncevic.github.io/picosign>`_
 
 **picosign** is free software; you can redistribute it and/or modify
 it under the same terms as Python itself, either Python version 3.x or,

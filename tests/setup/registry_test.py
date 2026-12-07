@@ -85,4 +85,4 @@ class TestPicoSignBundleRegistry(TestCase):
 
     def test_get_version(self) -> None:
         '''Tests get_version method.'''
-        self.assertEqual(PicoSignBundleRegistry.get_version(), '1.0.0')
+        self.assertEqual(PicoSignBundleRegistry.get_version(), '1.0.1')

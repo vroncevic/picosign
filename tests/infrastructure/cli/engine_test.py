@@ -13,7 +13,8 @@ from unittest import TestCase
 from unittest.mock import Mock
 
 from ats_utilities.option.imanager import IOptionManager
-from ats_utilities.exceptions import ATSRuntimeError
+from ats_utilities.option.strategy.iparser_strategy import IParserStrategy
+from ats_utilities.exceptions.ats_runtime_error import ATSRuntimeError
 
 from picosign.core.service.iservice import IService
 from picosign.infrastructure.cli.engine import CLI
@@ -46,7 +47,7 @@ class TestCLI(TestCase):
         self.assertTrue(cli.is_initialized())
         self.assertTrue(isinstance(str(cli), str))
 
-        self.mock_parser.parse_command.return_value = ('sign', {'file': 'test.uf2'})
+        self.mock_parser.strategy.parse_command.return_value = ('sign', {'file': 'test.uf2'})
         self.mock_service.is_initialized.return_value = True
         self.mock_service.execute.return_value = {'returncode': 0, 'stdout': 'ok', 'stderr': ''}
 
@@ -56,7 +57,7 @@ class TestCLI(TestCase):
     def test_cli_command_not_found(self) -> None:
         '''Tests CLI when command is not recognized.'''
         cli = CLI(bundle=self.bundle)
-        self.mock_parser.parse_command.return_value = ('unknown', {})
+        self.mock_parser.strategy.parse_command.return_value = ('unknown', {})
         result = cli.run()
         self.assertEqual(result['returncode'], 1)
         self.assertIn('command not found', str(result['stderr']))
@@ -64,7 +65,7 @@ class TestCLI(TestCase):
     def test_cli_run_exception(self) -> None:
         '''Tests CLI handling exception during execution.'''
         cli = CLI(bundle=self.bundle)
-        self.mock_parser.parse_command.side_effect = ATSRuntimeError('Parser crash')
+        self.mock_parser.strategy.parse_command.side_effect = ATSRuntimeError('Parser crash')
         result = cli.run()
         self.assertEqual(result['returncode'], 1)
         self.assertIn('Parser crash', str(result['stderr']))

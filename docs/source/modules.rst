@@ -5,4 +5,3 @@ picosign
    :maxdepth: 4
 
    picosign
-   main
