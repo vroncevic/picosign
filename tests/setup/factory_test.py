@@ -36,4 +36,4 @@ class TestPicoSignBundleFactory(TestCase):
 
     def test_get_version(self) -> None:
         '''Tests factory get_version.'''
-        self.assertEqual(PicoSignBundleFactory.get_version(), '1.0.0')
+        self.assertEqual(PicoSignBundleFactory.get_version(), '1.0.1')

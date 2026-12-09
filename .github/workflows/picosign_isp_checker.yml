@@ -8,13 +8,10 @@ on:
     branches: [ master, main ]
     paths:
       - 'picosign/**/*.py'
-      - 'setup.py'
   pull_request:
     branches: [ master, main ]
     paths:
       - 'picosign/**/*.py'
-      - 'setup.py'
-
 jobs:
   isp_gate:
     runs-on: ubuntu-latest

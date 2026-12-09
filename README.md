@@ -10,7 +10,7 @@ The README is used to introduce the modules and provide instructions on
 how to install the modules, any machine dependencies it may have and any
 other information that should be provided before the modules are installed.
 
-[![picosign python checker](https://github.com/vroncevic/picosign/actions/workflows/picosign_python_checker.yml/badge.svg)](https://github.com/vroncevic/picosign/actions/workflows/picosign_python_checker.yml) [![picosign package checker](https://github.com/vroncevic/picosign/actions/workflows/picosign_package_checker.yml/badge.svg)](https://github.com/vroncevic/picosign/actions/workflows/picosign_package.yml) [![picosign interface checker](https://github.com/vroncevic/picosign/actions/workflows/picosign_interface_checker.yml/badge.svg)](https://github.com/vroncevic/picosign/actions/workflows/picosign_interface_checker.yml) [![picosign isp checker](https://github.com/vroncevic/picosign/actions/workflows/picosign_isp_checker.yml/badge.svg)](https://github.com/vroncevic/picosign/actions/workflows/picosign_isp_checker.yml) [![picosign srp checker](https://github.com/vroncevic/picosign/actions/workflows/picosign_srp_checker.yml/badge.svg)](https://github.com/vroncevic/picosign/actions/workflows/picosign_srp_checker.yml) [![GitHub issues open](https://img.shields.io/github/issues/vroncevic/picosign.svg)](https://github.com/vroncevic/picosign/issues) [![GitHub contributors](https://img.shields.io/github/contributors/vroncevic/picosign.svg)](https://github.com/vroncevic/picosign/graphs/contributors)
+[![picosign python checker](https://github.com/vroncevic/picosign/actions/workflows/picosign_python_checker.yml/badge.svg)](https://github.com/vroncevic/picosign/actions/workflows/picosign_python_checker.yml) [![picosign package checker](https://github.com/vroncevic/picosign/actions/workflows/picosign_package_checker.yml/badge.svg)](https://github.com/vroncevic/picosign/actions/workflows/picosign_package_checker.yml) [![picosign interface checker](https://github.com/vroncevic/picosign/actions/workflows/picosign_interface_checker.yml/badge.svg)](https://github.com/vroncevic/picosign/actions/workflows/picosign_interface_checker.yml) [![picosign isp checker](https://github.com/vroncevic/picosign/actions/workflows/picosign_isp_checker.yml/badge.svg)](https://github.com/vroncevic/picosign/actions/workflows/picosign_isp_checker.yml) [![picosign srp checker](https://github.com/vroncevic/picosign/actions/workflows/picosign_srp_checker.yml/badge.svg)](https://github.com/vroncevic/picosign/actions/workflows/picosign_srp_checker.yml) [![GitHub issues open](https://img.shields.io/github/issues/vroncevic/picosign.svg)](https://github.com/vroncevic/picosign/issues) [![GitHub contributors](https://img.shields.io/github/contributors/vroncevic/picosign.svg)](https://github.com/vroncevic/picosign/graphs/contributors)
 
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
@@ -19,7 +19,6 @@ other information that should be provided before the modules are installed.
 - [🚀 Installation](#-installation)
     - [Install using pip](#install-using-pip)
     - [Install using build](#install-using-build)
-    - [Install using py setup](#install-using-py-setup)
     - [Install using docker](#install-using-docker)
 - [📦 Dependencies](#-dependencies)
 - [📁 Tool structure](#-tool-structure)
@@ -40,10 +39,9 @@ Used next development environment
 
 [![picosign python3 build](https://github.com/vroncevic/picosign/actions/workflows/picosign_python3_build.yml/badge.svg)](https://github.com/vroncevic/picosign/actions/workflows/picosign_python3_build.yml)
 
-Currently there are four ways to install package
+Currently there are three ways to install package
 * Install process based on using pip mechanism
 * Install process based on build mechanism
-* Install process based on setup.py mechanism
 * Install process based on docker mechanism
 
 ##### Install using pip
@@ -69,28 +67,11 @@ cd picosign-x.y.z/
 # python3
 wget https://bootstrap.pypa.io/get-pip.py
 python3 get-pip.py 
-python3 -m pip install --upgrade setuptools
-python3 -m pip install --upgrade pip
-python3 -m pip install --upgrade build
+python3 -m pip install --upgrade pip setuptools packaging build
 pip3 install -r requirements.txt
 python3 -m build --no-isolation --wheel
 pip3 install ./dist/picosign-*-py3-none-any.whl
 rm -f get-pip.py
-```
-
-##### Install using py setup
-
-Navigate to **[release page](https://github.com/vroncevic/picosign/releases)** download and extract release archive.
-
-To install **picosign** locate and run setup.py with arguments
-
-```bash
-tar xvzf picosign-x.y.z.tar.gz
-cd picosign-x.y.z
-# python3
-pip3 install -r requirements.txt
-python3 setup.py install_lib
-python3 setup.py install_egg_info
 ```
 
 ##### Install using docker
@@ -197,21 +178,21 @@ Tool structure
 | `picosign/core/service/engine.py` | 29 | 0 | 100%|
 | `picosign/core/service/iservice.py` | 14 | 0 | 100%|
 | `picosign/core/service/isubprocessor.py` | 14 | 0 | 100%|
-| `picosign/engine.py` | 57 | 0 | 100%|
+| `picosign/engine.py` | 58 | 0 | 100%|
 | `picosign/infrastructure/__init__.py` | 9 | 0 | 100%|
 | `picosign/infrastructure/cli/__init__.py` | 9 | 0 | 100%|
-| `picosign/infrastructure/cli/engine.py` | 43 | 0 | 100%|
+| `picosign/infrastructure/cli/engine.py` | 45 | 0 | 100%|
 | `picosign/infrastructure/cli/icli.py` | 15 | 0 | 100%|
 | `picosign/infrastructure/cli/setup/__init__.py` | 9 | 0 | 100%|
 | `picosign/infrastructure/cli/setup/bundle.py` | 22 | 0 | 100%|
-| `picosign/infrastructure/cli/setup/dep_validator.py` | 36 | 0 | 100%|
+| `picosign/infrastructure/cli/setup/dep_validator.py` | 37 | 0 | 100%|
 | `picosign/infrastructure/cli/setup/dependencies.py` | 18 | 0 | 100%|
 | `picosign/infrastructure/cli/setup/factory.py` | 40 | 0 | 100%|
 | `picosign/infrastructure/cli/setup/keys.py` | 26 | 0 | 100%|
-| `picosign/infrastructure/cli/setup/opt_validator.py` | 34 | 0 | 100%|
+| `picosign/infrastructure/cli/setup/opt_validator.py` | 35 | 0 | 100%|
 | `picosign/infrastructure/cli/setup/options.py` | 15 | 0 | 100%|
 | `picosign/infrastructure/cli/setup/registry.py` | 31 | 0 | 100%|
-| `picosign/infrastructure/cli/setup/validator.py` | 43 | 0 | 100%|
+| `picosign/infrastructure/cli/setup/validator.py` | 44 | 0 | 100%|
 | `picosign/infrastructure/command/__init__.py` | 9 | 0 | 100%|
 | `picosign/infrastructure/command/command.py` | 16 | 0 | 100%|
 | `picosign/infrastructure/command/icommand_definition.py` | 14 | 0 | 100%|
@@ -223,15 +204,15 @@ Tool structure
 | `picosign/infrastructure/subprocessor.py` | 101 | 0 | 100%|
 | `picosign/setup/__init__.py` | 9 | 0 | 100%|
 | `picosign/setup/bundle.py` | 23 | 0 | 100%|
-| `picosign/setup/dep_validator.py` | 36 | 0 | 100%|
+| `picosign/setup/dep_validator.py` | 37 | 0 | 100%|
 | `picosign/setup/dependencies.py` | 19 | 0 | 100%|
-| `picosign/setup/factory.py` | 43 | 0 | 100%|
+| `picosign/setup/factory.py` | 44 | 0 | 100%|
 | `picosign/setup/keys.py` | 27 | 0 | 100%|
-| `picosign/setup/opt_validator.py` | 34 | 0 | 100%|
+| `picosign/setup/opt_validator.py` | 35 | 0 | 100%|
 | `picosign/setup/options.py` | 12 | 0 | 100%|
 | `picosign/setup/registry.py` | 32 | 0 | 100%|
-| `picosign/setup/validator.py` | 48 | 0 | 100%|
-| **Total** | 1062 | 0 | 100% |
+| `picosign/setup/validator.py` | 49 | 0 | 100%|
+| **Total** | 1072 | 0 | 100% |
 
 </details>
 
@@ -278,7 +259,7 @@ More documentation and info at
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0) [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 
-Copyright (C) 2026 by [vroncevic.github.io/picosign](https://vroncevic.github.io/picosign)
+Copyright (C) 2026 - 2027 by [vroncevic.github.io/picosign](https://vroncevic.github.io/picosign)
 
 **picosign** is free software; you can redistribute it and/or modify
 it under the same terms as Python itself, either Python version 3.x or,

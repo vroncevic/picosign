@@ -13,7 +13,8 @@ from unittest import TestCase
 from unittest.mock import Mock
 
 from ats_utilities.base.setup.bundle import BaseBundle
-from ats_utilities.exceptions import ATSValueError, ATSTypeError
+from ats_utilities.exceptions.ats_value_error import ATSValueError
+from ats_utilities.exceptions.ats_type_error import ATSTypeError
 
 from picosign.core.service.iservice import IService
 from picosign.core.service.isubprocessor import ISubProcessor

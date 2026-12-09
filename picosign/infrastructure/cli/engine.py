@@ -4,7 +4,7 @@
 Module
     engine.py
 Copyright
-    Copyright (C) 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     picosign is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -25,7 +25,9 @@ from collections.abc import Mapping
 from typing import override
 
 from ats_utilities.option.imanager import IOptionManager
-from ats_utilities.exceptions import ATSRuntimeError, ATSValueError, ATSTypeError
+from ats_utilities.exceptions.ats_runtime_error import ATSRuntimeError
+from ats_utilities.exceptions.ats_value_error import ATSValueError
+from ats_utilities.exceptions.ats_type_error import ATSTypeError
 from ats_utilities.utils.reflection import to_str
 
 from picosign.infrastructure.cli.setup.bundle import CLIBundle
@@ -35,10 +37,10 @@ from picosign.infrastructure.command.icommand_definition import ICommandDefiniti
 from picosign.infrastructure.command.icommand_executor import ICommandExecutor
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2026, https://vroncevic.github.io/picosign'
+__copyright__ = '(C) 2027, https://vroncevic.github.io/picosign'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/picosign/blob/dev/LICENSE'
-__version__ = '1.0.0'
+__version__ = '1.0.1'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Updated'
@@ -79,7 +81,7 @@ class CLI:
         self._service = bundle.service
         self._parser = bundle.parser
         self._executors = {pair.definition.name: pair.executor for pair in bundle.commands}
-        self._parser.register_commands([pair.definition for pair in bundle.commands])
+        self._parser.strategy.register_commands([pair.definition for pair in bundle.commands])
 
     @override
     def run(self) -> Mapping[str, object]:
@@ -93,7 +95,7 @@ class CLI:
             :exceptions: None.
         '''
         try:
-            command_name, params = self._parser.parse_command()
+            command_name, params = self._parser.strategy.parse_command()
             executor: ICommandExecutor[ICommandDefinition, object, object, object] | None = self._executors.get(command_name)
 
             return executor.execute(params=params, service=self._service) if executor else {
